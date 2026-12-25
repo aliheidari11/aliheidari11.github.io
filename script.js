@@ -1,7 +1,45 @@
-// Paste your LinkedIn address between the quotes to show the link
-const linkedinUrl = "https://www.linkedin.com/in/aliheidari11";
-if (linkedinUrl) {
-  const link = document.getElementById("linkedin");
-  link.href = linkedinUrl;
-  link.hidden = false;
+// Each text is "English~فارسی". Edit either side.
+const pages={home:"Home~خانه",about:"About me~درباره من",impact:"Impact~دستاوردها در عدد",journey:"Timeline~خط زمانی",research:"Research~علایق پژوهشی",experience:"Experience~سوابق",education:"Education~تحصیلات",awards:"Awards~افتخارات",certificates:"Certificates~گواهینامه‌ها",skills:"Skills~مهارت‌ها",news:"News~در رسانه‌ها",question:"Ph.D. research question~پرسش پژوهشی دکترا",publications:"Publications~مقالات",talks:"Talks~سخنرانی‌ها",gallery:"Gallery~گالری",contact:"Contact~تماس"};
+// [big number, title, description]
+const impact=[["1000+","Participants trained~شرکت‌کننده آموزش‌دیده","Through Lacrosse Fridays since 2023~در برنامه «جمعه‌های لاکراس» از ۲۰۲۳"],["7","Coaches~مربی","Developed through the programme~تربیت‌شده در این برنامه"],["4","Cities~شهر","Active Lacrosse Fridays communities~شهرهای فعال برنامه"],["4","Ambassadors~سفیر","Local leaders of the game~پیشبرد ورزش در شهرها"],["3","Referees~داور","Trained through the programme~تربیت‌شده در این برنامه"]];
+const journey=[["2015","Electrical engineering~مهندسی برق","Technical University of Zanjan~دانشگاه فنی زنجان"],["2018","Into sport management~ورود به مدیریت ورزشی","B.A., Islamic Azad University~کارشناسی، دانشگاه آزاد اسلامی"],["2021","Building lacrosse~آغاز لاکراس در ایران","Co-founded the Iran Lacrosse Association~هم‌بنیان‌گذاری انجمن لاکراس ایران"],["2022","World Lacrosse member~عضویت در فدراسیون جهانی","Iran became the 79th member~ایران هفتادونهمین عضو شد"],["2023","Lacrosse Fridays~جمعه‌های لاکراس","A free grassroots programme~برنامه رایگان همگانی"],["2024","Ph.D. begins~آغاز دکترا","Ranked 1st, Brilliant Talent admission~رتبه ۱ پذیرش استعدادهای درخشان"],["2026","Youth Foresight Center~مرکز آینده‌نگاری جوانان","Co-founder and Secretary~هم‌بنیان‌گذار و دبیر"]];
+const W="https://worldlacrosse.sport/",C="https://coursera.org/verify/",WL="World Lacrosse";
+// [date, title, organisation, link]
+const lists={
+research:[["","Governance of emerging sports~حکمرانی ورزش‌های نوظهور"],["","Youth development through sport~توسعه جوانان از طریق ورزش"],["","Sport marketing and consumer behaviour~بازاریابی ورزشی و رفتار مصرف‌کننده"],["","Sport ethics and integrity~اخلاق و سلامت در ورزش"],["","International sport development~توسعه بین‌المللی ورزش"],["","Qualitative research~پژوهش کیفی"]],
+experience:[["2026 –","Co-founder and Secretary~هم‌بنیان‌گذار و دبیر","Youth Foresight Center of Iran~مرکز آینده‌نگاری جوانان ایران"],["2021 –","Co-founder and President~هم‌بنیان‌گذار و رئیس","Iran Lacrosse Association~انجمن لاکراس ایران"],["2023 –","Founder and Director~بنیان‌گذار و مدیر","Lacrosse Fridays~جمعه‌های لاکراس"],["2025 – 2026","Chairman, Sports Committee~رئیس کمیته ورزش","Gen Z Advisory Council, Presidency of Iran~شورای مشورتی نسل زد ریاست‌جمهوری"],["2025 – 2026","Head of Sports Committee~مسئول کمیته ورزش","Youth Diplomacy Center of Iran~مرکز دیپلماسی جوانان ایران"],["2025","University Lecturer~مدرس دانشگاه","Science and Research Branch, IAU~دانشگاه آزاد، علوم و تحقیقات"],["2021 – 2022","CEO~مدیرعامل","Boules and Petanque Association of Iran~انجمن بولس و پتانک ایران"],["2021","Executive Assistant~دستیار اجرایی","Iran Sumo Association~انجمن سومو ایران"]],
+education:[["2024 –","Ph.D. student, Sport Management~دانشجوی دکترای مدیریت ورزشی","Science and Research Branch, IAU~دانشگاه آزاد، علوم و تحقیقات"],["2022","M.A., Sport Marketing (18.85/20)~کارشناسی ارشد بازاریابی ورزشی (۱۸.۸۵)","Science and Research Branch, IAU~دانشگاه آزاد، علوم و تحقیقات"],["2020","B.A., Sport Management (17.06/20)~کارشناسی مدیریت ورزشی (۱۷.۰۶)","IAU Central Tehran~دانشگاه آزاد تهران مرکزی"],["2017","A.D., Electrical and Electronics Engineering~کاردانی برق و الکترونیک","Technical University of Zanjan~دانشگاه فنی زنجان"]],
+awards:[["2024","Ranked 1st, Ph.D. admission (Brilliant Talent)~رتبه ۱ پذیرش دکترا (استعداد درخشان)","IAU~دانشگاه آزاد اسلامی"],["2026","Referee grant, Asian Lacrosse Games~بورسیه داوری بازی‌های لاکراس آسیا","Asia Pacific Lacrosse Union~اتحادیه لاکراس آسیا-اقیانوسیه"],["2021","Best Proposal, Peace and Sport Festival~بهترین پیشنهاد جشنواره صلح و ورزش","National Olympic Committee~کمیته ملی المپیک"],["2021","Certificate of appreciation~لوح تقدیر","Science and Research Branch, IAU~دانشگاه آزاد، علوم و تحقیقات"],["","Distinguished M.Sc. student~دانشجوی برتر ارشد","IAU~دانشگاه آزاد اسلامی"],["","Runner-up, free kickboxing~نایب‌قهرمان کیک‌بوکسینگ"]],
+certificates:[["2026","Officials Educator Academy (to 2028)",WL],["2024","Introduction to Officiating Sixes",WL],["2024","Preventing Competition Manipulation",WL],["2024","4-Week Learning Sprint","IOC Young Leaders"],["2023","Blue Level Coach",WL],["2023","Athlete Safeguarding",WL],["2023","Building a Lacrosse Program",WL],["2023","Anti-Doping Course for International Federations","ITA"],["2022","DiscoverLax Instructor",WL],["2022","Entrepreneurship 1","University of Pennsylvania, Coursera",C+"7E5FAG7XU4M3"],["2021","Playing Lacrosse Sixes",WL],["2021","Coaching Fundamental Lacrosse Skills",WL],["2021","Sports Marketing","Northwestern University, Coursera",C+"CY6B7YK9GG5G"]],
+skills:[["","Strategic planning (SWOT, QSPM)~برنامه‌ریزی راهبردی"],["","SPSS, Word, PowerPoint, Excel"],["","Grant writing~نگارش درخواست گرنت"],["","Teamwork and leadership~کار تیمی و رهبری"],["","Critical and creative thinking~تفکر نقاد و خلاق"],["","Problem solving and learning agility~حل مسئله و یادگیری سریع"],["","Persian, Azerbaijani (native), English (professional)~فارسی، ترکی آذربایجانی (مادری)، انگلیسی (کاری)"]],
+news:[["2024","Lacrosse Fridays and sustainable development~جمعه‌های لاکراس و توسعه پایدار",WL,W+"iran-lacrosse-association-takes-on-sustainable-development-with-lacrosse-fridays/"],["2022","New member spotlight: interview~مصاحبه عضو جدید",WL,W+"new-member-spotlight-iran-lacrosse/"],["2022","Iran joins World Lacrosse~پیوستن ایران به فدراسیون جهانی",WL,W+"iran-joins-world-lacrosse-as-79th-member-nation/"],["2021","Peace and Sport honoree interview~گفت‌وگوی برگزیده صلح و ورزش","ISCA News~ایسکانیوز"],["2021","Peace and Sport Festival ceremony~آیین تجلیل جشنواره صلح و ورزش","olympic.ir","https://www.olympic.ir/fa/news/34259/%d8%a2%db%8c%db%8c%d9%86-%d8%aa%d8%ac%d9%84%db%8c%d9%84-%d8%a7%d8%b2%d8%a8%d8%b1%d8%aa%d8%b1%db%8c%d9%86-%d9%87%d8%a7%db%8c-%d8%ac%d8%b4%d9%86%d9%88%d8%a7%d8%b1%d9%87-%d8%b5%d9%84%d8%ad-%d9%88-%d9%88%d8%b1%d8%b2%d8%b4-%d8%a8%d8%b1%da%af%d8%b2%d8%a7%d8%b1%d8%b4%d8%af"]]};
+
+let lang=0,pick=0;
+const $=id=>document.getElementById(id),t=s=>(s||"").split("~")[lang]||(s||"").split("~")[0];
+const num=s=>lang?s.replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]):s;
+
+function show(){
+  const id=pages[location.hash.slice(1)]?location.hash.slice(1):"home";
+  document.documentElement.lang=lang?"fa":"en";
+  document.documentElement.dir=lang?"rtl":"ltr";
+  $("lang").textContent=lang?"English":"فارسی";
+  $("menu").innerHTML=Object.keys(pages).map(k=>`<a href="#${k}" ${k==id?'aria-current="page"':""}>${t(pages[k])}</a>`).join("");
+  let h=`<h2>${t(pages[id])}</h2>`;
+  if(id=="home") h=`<div class="hero"><div><h1>${t("Ali Heidari~علی حیدری")}</h1><p class="muted">${t("Ph.D. student in sport management. Co-founder and President of the Iran Lacrosse Association.~دانشجوی دکترای مدیریت ورزشی، هم‌بنیان‌گذار و رئیس انجمن لاکراس ایران.")}</p><a class="btn" href="#journey">${t("My journey~مسیر من")}</a></div><img src="photo.jpg" alt="Ali Heidari"></div>`;
+  else if(id=="about") h+=`<p>${t("I built a sport from zero in a country where it did not exist, and that experience now drives the research questions I want to answer in my Ph.D.~ورزشی را در کشوری که وجود نداشت از صفر ساختم و همین تجربه، پرسش‌های پژوهشی دکترای من را شکل می‌دهد.")}</p><p>${t("My path began in electrical engineering. Since moving into sport management in 2018, I have applied an analytical, problem-solving mindset to building institutions for sport where none existed before.~مسیرم از مهندسی برق شروع شد. از ۲۰۱۸ که وارد مدیریت ورزشی شدم، نگاه تحلیلی و حل مسئله را برای ساختن نهادهای ورزشی تازه به کار گرفته‌ام.")}</p>`;
+  else if(id=="impact"||id=="journey"){
+    const d=id=="impact"?impact:journey,s=d[pick]||d[0];
+    h+=`<div class="stage" aria-live="polite"><div class="big">${num(s[0])}</div><h3>${t(s[1])}</h3><p class="muted">${t(s[2])}</p></div><div class="rail">${d.map((x,i)=>`<button data-i="${i}" aria-pressed="${x==s}">${id=="impact"?t(x[1]):num(x[0])}</button>`).join("")}</div>`;
+  }
+  else if(lists[id]) h+=`<div class="grid">${lists[id].map(([d,n,o,u])=>`<div class="card"><p class="muted">${num(d)}</p><h3>${u?`<a href="${u}">${t(n)}</a>`:t(n)}</h3><p class="muted">${t(o)}</p></div>`).join("")}</div>`;
+  else if(id=="contact") h+=`<p><a href="mailto:ali.heidari1997@yahoo.com">ali.heidari1997@yahoo.com</a></p><p><a href="https://www.linkedin.com/in/aliheidari11">LinkedIn</a></p>`;
+  else h+=`<div class="empty">${t("Coming soon~به‌زودی")}</div>`;
+  $("view").innerHTML=h;
 }
+function menu(open){$("menu").hidden=!open;$("burger").setAttribute("aria-expanded",open)}
+$("burger").onclick=()=>menu($("menu").hidden);
+$("menu").onclick=e=>{if(e.target.tagName=="A")menu(false)};
+$("lang").onclick=()=>{lang=1-lang;show()};
+$("view").onclick=e=>{const b=e.target.closest("[data-i]");if(b){pick=+b.dataset.i;show()}};
+addEventListener("hashchange",()=>{pick=0;menu(false);show();scrollTo(0,0)});
+show();
